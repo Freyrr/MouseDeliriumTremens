@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MouseDeliriumTremens – keep your PC awake without admin rights</title>
+<meta name="description" content="A tiny Java utility that nudges the mouse by one pixel at regular intervals so the screen never locks and the computer never goes to sleep. No installation, no admin rights.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  :root{
+    --bg:#0f1512; --panel:#17201b; --line:#26332b; --text:#e7efe9; --muted:#9fb3a6;
+    --accent:#4CAF50; --accent-2:#81c784; --code:#0b100d;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
+  a{color:var(--accent-2)}
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+  nav .brand{display:flex;gap:10px;align-items:center;font-weight:700;color:var(--text);text-decoration:none}
+  nav .brand img{width:28px;height:28px;border-radius:6px}
+  nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0}
+  nav ul a{color:var(--muted);text-decoration:none;font-size:15px}
+  nav ul a:hover{color:var(--text)}
+  header.hero{padding:64px 0 56px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+  h1{font-size:clamp(32px,5vw,52px);line-height:1.1;margin:0 0 16px;letter-spacing:-.02em}
+  h1 span{color:var(--accent)}
+  .lead{font-size:19px;color:var(--muted);margin:0 0 28px}
+  .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-block;padding:12px 20px;border-radius:8px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--text)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#08110b}
+  .btn:hover{filter:brightness(1.1)}
+  .demo{background:var(--panel);border:1px solid var(--line);border-radius:14px;height:260px;position:relative;overflow:hidden}
+  .demo .grid{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:20px 20px;opacity:.5}
+  .demo svg.cursor{position:absolute;left:46%;top:42%;width:34px;animation:jiggle 2.4s steps(1) infinite}
+  @keyframes jiggle{0%{transform:translateY(0)}50%{transform:translateY(3px)}}
+  .demo .tag{position:absolute;bottom:14px;left:16px;right:16px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between}
+  .demo .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:6px;animation:blink 2.4s infinite}
+  @keyframes blink{0%,45%{opacity:1}50%,95%{opacity:.25}}
+  section{padding:56px 0;border-top:1px solid var(--line)}
+  h2{font-size:28px;margin:0 0 8px}
+  .sub{color:var(--muted);margin:0 0 32px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+  .card h3{margin:0 0 6px;font-size:17px}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  .card .ico{font-size:22px;margin-bottom:8px}
+  ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:14px}
+  ol.steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px 16px 60px;position:relative}
+  ol.steps li::before{content:counter(s);position:absolute;left:18px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#08110b;font-weight:700;display:grid;place-items:center}
+  pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;font:14px/1.5 ui-monospace,Consolas,monospace;margin:10px 0 0}
+  code{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600}
+  .note{background:#1d2a21;border-left:3px solid var(--accent);padding:12px 16px;border-radius:6px;color:var(--muted);font-size:15px;margin-top:20px}
+  footer{padding:32px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  @media (max-width:760px){
+    header.hero{grid-template-columns:1fr;padding-top:32px}
+    .cards{grid-template-columns:1fr}
+    nav ul{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="#"><img src="icon.svg" alt="">MouseDeliriumTremens</a>
+    <ul>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#start">Get started</a></li>
+      <li><a href="#config">Configuration</a></li>
+      <li><a href="https://github.com/Freyrr/MouseDeliriumTremens">GitHub</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <h1>Keep your PC <span>awake</span>.<br>No admin rights needed.</h1>
+      <p class="lead">A tiny Java utility that nudges the mouse by a single pixel every couple of minutes, so the screen never locks and the computer never drops into sleep – even when the power settings are locked down.</p>
+      <div class="btns">
+        <a class="btn primary" href="https://github.com/Freyrr/MouseDeliriumTremens/releases/latest/download/MouseDeliriumTremens-windows.zip">Download for Windows (.zip)</a>
+        <a class="btn" href="https://github.com/Freyrr/MouseDeliriumTremens">View on GitHub</a>
+      </div>
+    </div>
+    <div class="demo" aria-hidden="true">
+      <div class="grid"></div>
+      <svg class="cursor" viewBox="0 0 24 36"><path d="M2 2v28l7-7 5 11 5-2-5-11h10z" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      <div class="tag"><span><span class="dot"></span>±1 px every 2 min</span><span>invisible to you, visible to the OS</span></div>
+    </div>
+  </header>
+
+  <section id="features">
+    <h2>Why use it</h2>
+    <p class="sub">Built for machines where you can't change the power or lock-screen policy.</p>
+    <div class="cards">
+      <div class="card"><div class="ico">🖱️</div><h3>Imperceptible</h3><p>Moves the cursor 1 pixel up and back down, and only when you are not using the mouse.</p></div>
+      <div class="card"><div class="ico">🔓</div><h3>No admin rights</h3><p>Only Java is needed: no installer, no system settings touched. Just run the EXE or the JAR.</p></div>
+      <div class="card"><div class="ico">👻</div><h3>Runs silently</h3><p>No window, no tray icon. The Windows EXE starts hidden in the background.</p></div>
+      <div class="card"><div class="ico">🕘</div><h3>Active hours</h3><p>Limit it to working hours (e.g. 8–18) or a night shift (e.g. 22–6) and let the PC sleep the rest of the time.</p></div>
+      <div class="card"><div class="ico">🪶</div><h3>Featherweight</h3><p>A single class, a few KB, near-zero CPU and memory usage.</p></div>
+      <div class="card"><div class="ico">1️⃣</div><h3>Single instance</h3><p>The Windows EXE refuses to start a second copy.</p></div>
+    </div>
+  </section>
+
+  <section id="use">
+    <h2>Typical use cases</h2>
+    <p class="sub">Long tasks and unattended screens.</p>
+    <div class="cards">
+      <div class="card"><h3>Long-running jobs</h3><p>Builds, downloads, renders or backups that must not be interrupted by sleep.</p></div>
+      <div class="card"><h3>Remote sessions</h3><p>Keep RDP / VPN / web sessions from being dropped as idle.</p></div>
+      <div class="card"><h3>Dashboards &amp; kiosks</h3><p>Monitoring screens and presentations that must stay on.</p></div>
+    </div>
+  </section>
+
+  <section id="start">
+    <h2>Get started</h2>
+    <p class="sub">Requires Java 8 or newer.</p>
+    <ol class="steps">
+      <li><strong>Download</strong> <a href="https://github.com/Freyrr/MouseDeliriumTremens/releases/latest/download/MouseDeliriumTremens-windows.zip">MouseDeliriumTremens-windows.zip</a> and unzip it: it contains the EXE and <code>README.docx</code>, the step-by-step Task Scheduler guide. The cross-platform <code>.jar</code> is on the <a href="https://github.com/Freyrr/MouseDeliriumTremens/releases/latest">release page</a>.</li>
+      <li><strong>Run it.</strong> Double-click the EXE, or start the JAR without a console window:
+        <pre>javaw -jar MouseDeliriumTremens.jar</pre></li>
+      <li><strong>Start it at logon</strong> (optional): in Task Scheduler create a task with trigger <em>At log on</em> and <em>Run only when user is logged on</em> – the program must run in your desktop session to move the mouse.</li>
+      <li><strong>Stop it</strong> whenever you like:
+        <pre>Get-CimInstance Win32_Process -Filter &quot;Name=&#39;javaw.exe&#39;&quot; | Where-Object CommandLine -like &#39;*MouseDeliriumTremens*&#39; | Invoke-CimMethod -MethodName Terminate</pre>
+        The EXE starts Java (<code>javaw.exe</code>) and closes itself, so stop the Java process that runs MouseDeliriumTremens.</li>
+    </ol>
+  </section>
+
+  <section id="config">
+    <h2>Configuration</h2>
+    <p class="sub">Set Java system properties on the command line. For the EXE, put them in a <code>MouseDeliriumTremens.l4j.ini</code> file next to it, one per line.</p>
+    <table>
+      <tr><th>Property</th><th>Meaning</th><th>JAR default</th><th>EXE default</th></tr>
+      <tr><td><code>mouse.sleep.millis</code></td><td>Interval between movements (ms)</td><td>180000 (3 min)</td><td>120000 (2 min)</td></tr>
+      <tr><td><code>mouse.start.hour</code></td><td>First active hour (0–23)</td><td>8</td><td>0</td></tr>
+      <tr><td><code>mouse.end.hour</code></td><td>Last active hour, inclusive (0–23)</td><td>18</td><td>23</td></tr>
+    </table>
+    <pre>javaw -Dmouse.sleep.millis=60000 -Dmouse.start.hour=8 -Dmouse.end.hour=18 -jar MouseDeliriumTremens.jar</pre>
+    <p>Start hour greater than end hour means the interval crosses midnight (22–6 = 22:00 to 6:59). With <code>logging.properties</code> next to the program, events are logged to <code>mouse-debug.log</code> in the temp folder.</p>
+    <div class="note">Use it responsibly and in line with your organization's policies. On macOS, Java must be granted the Accessibility permission; on Linux it needs an X11 session (Wayland blocks synthetic mouse input).</div>
+  </section>
+
+  <footer>
+    <span>MouseDeliriumTremens · MIT License</span>
+    <a href="https://github.com/Freyrr/MouseDeliriumTremens">github.com/Freyrr/MouseDeliriumTremens</a>
+  </footer>
+</div>
+</body>
+</html>
