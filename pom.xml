@@ -2,21 +2,28 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>MouseDeliriumTremens</groupId>
   <artifactId>MouseDeliriumTremens</artifactId>
-  <version>0.0.1-SNAPSHOT</version>
+  <version>1.0.0</version>
+  <name>MouseDeliriumTremens</name>
+  <description>Keeps the computer awake by nudging the mouse one pixel at regular intervals.</description>
+  <url>https://github.com/Freyrr/MouseDeliriumTremens</url>
   <properties>
   	<maven.compiler.source>1.8</maven.compiler.source>
   	<maven.compiler.target>1.8</maven.compiler.target>
   	<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>
   <build>
+    <finalName>MouseDeliriumTremens</finalName>
     <sourceDirectory>src</sourceDirectory>
     <plugins>
       <plugin>
         <artifactId>maven-compiler-plugin</artifactId>
         <version>3.8.1</version>
         <configuration>
-          <source>1.8</source>
-          <target>1.8</target>
+          <release>8</release>
+          <compilerArgs>
+            <!-- Java 8 is the intended target: hide the "obsolete option" warning of newer JDKs -->
+            <arg>-Xlint:-options</arg>
+          </compilerArgs>
         </configuration>
       </plugin>
       <plugin>
@@ -27,6 +34,7 @@
           <archive>
             <manifest>
               <mainClass>com.ftsoft.mdt.MouseDeliriumTremens</mainClass>
+              <addDefaultImplementationEntries>true</addDefaultImplementationEntries>
             </manifest>
           </archive>
         </configuration>

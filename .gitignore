@@ -29,3 +29,9 @@ target/
 # Launch4j configuration and output
 launch4j_config/*
 !launch4j_config/launch4j_config_file.xml
+
+# IDE files
+.classpath
+.project
+.settings/
+.vscode/
