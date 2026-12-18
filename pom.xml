@@ -2,7 +2,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>MouseDeliriumTremens</groupId>
   <artifactId>MouseDeliriumTremens</artifactId>
-  <version>1.0.0</version>
+  <version>1.0.1</version>
   <name>MouseDeliriumTremens</name>
   <description>Keeps the computer awake by nudging the mouse one pixel at regular intervals.</description>
   <url>https://github.com/Freyrr/MouseDeliriumTremens</url>

@@ -1,4 +1,4 @@
-<p align="center"><img src="icon/MouseDeliriumTremens.svg" width="96" alt="MouseDeliriumTremens icon"></p>
+<p align="center"><img src="icon/MouseDeliriumTremens.svg" width="128" alt="MouseDeliriumTremens icon"></p>
 
 # MouseDeliriumTremens
 
@@ -16,7 +16,7 @@ MouseDeliriumTremens is a lightweight utility that prevents your computer from e
 - Stays out of your way: skips the movement when you have used the mouse since the last check
 - Prevents system sleep mode and screensaver activation
 - Runs silently in the background (no visible windows)
-- Low resource consumption
+- Extremely lightweight: under 100 KB for the Windows EXE and about 7 KB for the JAR, with no dependencies beyond Java and near-zero CPU and memory usage
 - Configurable movement interval and active hours
 - Screen boundary detection to prevent cursor from going off-screen
 - Single instance enforcement in the Windows EXE (prevents multiple copies from running)

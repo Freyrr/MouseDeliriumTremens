@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 – new icon
+
+- New icon: a dazed, trembling little mouse with cross-eyed, sleepy eyes and stars around its head. Used for the EXE (16–256 px), the project page and the README.
+- Documentation states the actual size: under 100 KB for the Windows EXE, about 7 KB for the JAR.
+- No changes to the program's behaviour.
+
 ## 1.0.0 – first release
 
 MouseDeliriumTremens keeps the computer awake by moving the mouse pointer one pixel up and back at regular intervals. The screen does not lock and the PC does not go to sleep, and no admin rights are needed.

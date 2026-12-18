@@ -29,12 +29,12 @@
     <opt>-Dmouse.end.hour=23</opt>
   </jre>
   <versionInfo>
-    <fileVersion>1.0.0.0</fileVersion>
-    <txtFileVersion>1.0.0.0</txtFileVersion>
+    <fileVersion>1.0.1.0</fileVersion>
+    <txtFileVersion>1.0.1.0</txtFileVersion>
     <fileDescription>MouseDeliriumTremens - Prevents system sleep</fileDescription>
     <copyright>Copyright © 2025</copyright>
-    <productVersion>1.0.0.0</productVersion>
-    <txtProductVersion>1.0.0.0</txtProductVersion>
+    <productVersion>1.0.1.0</productVersion>
+    <txtProductVersion>1.0.1.0</txtProductVersion>
     <productName>MouseDeliriumTremens</productName>
     <companyName></companyName>
     <internalName>MouseDeliriumTremens</internalName>
